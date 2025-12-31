@@ -1,0 +1,34 @@
+server:
+  port: 8090
+spring:
+  security:
+    user:
+      name: admin
+      password: uipa2025!!
+  application:
+    name: DataMonitoring
+  datasource:
+    url: jdbc:postgresql://172.16.181.130:15432/LandControlCenter
+    username: uipa
+    password: uipa2025!
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  mqtt:
+    url: ssl://172.16.181.136:8765 # ubuntu 가상화 서버
+    username: mqttTestUser
+    password: mqttTestUser!!
+    ca-store: certs/prod/ca.jks
+    client-store: certs/prod/client.p12
+    ssl-password: uipa1234
+    log-path: /mnt/mosquitto-log/mosquitto.log
+  kafka:
+    bootstrap-servers: 172.16.181.135:9876 # ubuntu 가상화 서버
+  devtools:
+    restart:
+      enabled: false

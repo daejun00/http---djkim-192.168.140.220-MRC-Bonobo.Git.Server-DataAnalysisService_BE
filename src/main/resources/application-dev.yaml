@@ -1,0 +1,34 @@
+server:
+  port: 8090
+spring:
+  security:
+    user:
+      name: admin
+      password: ows2025!!
+  application:
+    name: DataMonitoring
+  datasource:
+    url: jdbc:postgresql://192.168.140.130:5432/LandControlCenter # 130번 개발서버
+    username: ows
+    password: ows2025!
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  mqtt:
+    url: ssl://115.22.165.34:8765 # 오션웨이즈 공인 IP
+    username: mqttTestUser
+    password: mqttTestUser!!
+    ca-store: certs/dev/ca.jks
+    client-store: certs/dev/client.p12
+    ssl-password: ows1234
+    log-path: \\\\192.168.140.130\\c\\MosquittoData\\log\\mosquitto.log
+  kafka:
+    bootstrap-servers: 192.168.140.130:9876 # 130번 개발서버
+  devtools:
+    restart:
+      enabled: false
